@@ -1006,7 +1006,7 @@
   "com_ui_zoom": "Zoom",
   "com_user_message": "You",
   "com_warning_resubmit_unsupported": "Resubmitting the AI message is not supported for this endpoint.",
-    "com_ui_add_mcp": "Add MCP",
+  "com_ui_add_mcp": "Add MCP",
   "com_ui_add_mcp_server": "Add MCP Server",
   "com_ui_edit_mcp_server": "Edit MCP Server",
   "com_agents_mcps_disabled": "You need to create an agent before adding MCPs.",
@@ -1027,5 +1027,8 @@
   "com_ui_trust_app": "I trust this application",
   "com_agents_mcp_trust_subtext": "Custom connectors are not verified by LibreChat",
   "com_ui_icon": "Icon",
-  "com_agents_mcp_icon_size": "Minimum size 128 x 128 px"
+  "com_agents_mcp_icon_size": "Minimum size 128 x 128 px",
+  "com_ui_tool_collection_prefix": "A collection of tools from",
+  "com_ui_tool_info": "Tool Information",
+  "com_ui_tool_more_info": "More information about this tool"
 }

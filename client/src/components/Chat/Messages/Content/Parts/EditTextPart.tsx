@@ -3,7 +3,7 @@ import { useRecoilValue } from 'recoil';
 import { useForm } from 'react-hook-form';
 import { TextareaAutosize } from '@librechat/client';
 import { ContentTypes } from 'librechat-data-provider';
-import { Lightbulb, MessageSquare } from 'lucide-react';
+import { Brain, MessageCircle } from 'lucide-react';
 import { useUpdateMessageContentMutation } from 'librechat-data-provider/react-query';
 import type { Agents } from 'librechat-data-provider';
 import type { TEditProps } from '~/common';
@@ -153,7 +153,7 @@ const EditTextPart = ({
       {part.type === ContentTypes.THINK && (
         <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
           <span className="flex gap-2 rounded-lg bg-surface-tertiary px-1.5 py-1 font-medium">
-            <Lightbulb className="size-3.5" aria-hidden="true" />
+            <Brain className="size-3.5" aria-hidden="true" />
             {localize('com_ui_thoughts')}
           </span>
         </div>
@@ -161,7 +161,7 @@ const EditTextPart = ({
       {part.type !== ContentTypes.THINK && (
         <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
           <span className="flex gap-2 rounded-lg bg-surface-tertiary px-1.5 py-1 font-medium">
-            <MessageSquare className="size-3.5" aria-hidden="true" />
+            <MessageCircle className="size-3.5" aria-hidden="true" />
             {localize('com_ui_response')}
           </span>
         </div>

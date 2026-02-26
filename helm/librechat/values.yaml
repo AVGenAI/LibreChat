@@ -19,7 +19,7 @@ global:
     existingSecretName: "librechat-credentials-env"
     # Used for Setting the Right Key, can be something like AZURE_API_KEY, if Azure OpenAI is used
     existingSecretApiKey: OPENAI_API_KEY
-    # Optionally add extra globally accessible environment variables here. These can be referenced under ConfigEnv to make them accessible inside LibreChat
+    # Optionally add extra globally accessible environment variables here. These can be referenced under ConfigEnv to make them accessible inside AIVerse
     # env:
     #  - name: API_KEY
     #    valueFrom:
@@ -274,7 +274,7 @@ dnsConfig: {}
 #     - name: timeout
 #       value: "1"
 
-# Strategy for LibreChat deployment updates
+# Strategy for AIVerse deployment updates
 updateStrategy:
   type: RollingUpdate
 
@@ -294,7 +294,7 @@ mongodb:
   auth:
     enabled: false
   databases:
-   - LibreChat
+   - AIVerse
 #  persistence: 
 #    size: 8Gi
 

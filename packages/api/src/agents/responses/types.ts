@@ -689,14 +689,14 @@ export interface ErrorEvent extends BaseEvent {
 }
 
 /* =============================================================================
- * LIBRECHAT EXTENSION TYPES
+ * AIVERSE EXTENSION TYPES
  * Per Open Responses spec, custom types MUST be prefixed with implementor slug
  * @see https://openresponses.org/specification#extending-streaming-events
  * ============================================================================= */
 
-/** Attachment content types for LibreChat extensions */
-export interface LibreChatAttachmentContent {
-  /** File ID in LibreChat storage */
+/** Attachment content types for AIVerse extensions */
+export interface AIVerseAttachmentContent {
+  /** File ID in AIVerse storage */
   file_id?: string;
   /** Original filename */
   filename?: string;
@@ -717,20 +717,20 @@ export interface LibreChatAttachmentContent {
 }
 
 /**
- * LibreChat attachment event - custom streaming event for file/image attachments
+ * AIVerse attachment event - custom streaming event for file/image attachments
  * Follows Open Responses extension pattern with librechat: prefix
  */
-export interface LibreChatAttachmentEvent extends BaseEvent {
+export interface AIVerseAttachmentEvent extends BaseEvent {
   type: 'librechat:attachment';
   /** The attachment data */
-  attachment: LibreChatAttachmentContent;
+  attachment: AIVerseAttachmentContent;
   /** Associated message ID */
   message_id?: string;
   /** Associated conversation ID */
   conversation_id?: string;
 }
 
-/** Union of all streaming events (including LibreChat extensions) */
+/** Union of all streaming events (including AIVerse extensions) */
 export type ResponseEvent =
   | ResponseCreatedEvent
   | ResponseInProgressEvent
@@ -750,8 +750,8 @@ export type ResponseEvent =
   | ReasoningDeltaEvent
   | ReasoningDoneEvent
   | ErrorEvent
-  // LibreChat extensions (prefixed per Open Responses spec)
-  | LibreChatAttachmentEvent;
+  // AIVerse extensions (prefixed per Open Responses spec)
+  | AIVerseAttachmentEvent;
 
 /* =============================================================================
  * INTERNAL TYPES

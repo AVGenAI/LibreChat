@@ -23,7 +23,7 @@ import type { IMongoFile } from '@librechat/data-schemas';
 import type { InitializeResultBase, ServerRequest, EndpointDbMethods } from '~/types';
 import {
   optionalChainWithEmptyCheck,
-  extractLibreChatParams,
+  extractAIVerseParams,
   getModelMaxTokens,
   getThreadData,
 } from '~/utils';
@@ -181,7 +181,7 @@ export async function initializeAgent(
     ),
   );
 
-  const { resendFiles, maxContextTokens, modelOptions } = extractLibreChatParams(
+  const { resendFiles, maxContextTokens, modelOptions } = extractAIVerseParams(
     _modelOptions as Record<string, unknown>,
   );
 

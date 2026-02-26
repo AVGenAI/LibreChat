@@ -780,7 +780,7 @@ const listModels = async (req, res) => {
  * Get Response - GET /v1/responses/:id
  *
  * Retrieves a stored response by its ID.
- * The response ID maps to a conversationId in LibreChat's storage.
+ * The response ID maps to a conversationId in AIVerse's storage.
  *
  * @param {import('express').Request} req
  * @param {import('express').Response} res

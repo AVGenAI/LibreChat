@@ -6,7 +6,7 @@ import {
   FileSearch,
   FileType2Icon,
   FileImageIcon,
-  TerminalSquareIcon,
+  Terminal,
 } from 'lucide-react';
 import {
   Providers,
@@ -125,7 +125,7 @@ const DragDropModal = ({ onOptionSelect, setShowModal, files, isVisible }: DragD
       _options.push({
         label: localize('com_ui_upload_code_files'),
         value: EToolResources.execute_code,
-        icon: <TerminalSquareIcon className="icon-md" />,
+        icon: <Terminal className="icon-md" />,
       });
     }
     if (capabilities.contextEnabled) {

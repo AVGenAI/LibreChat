@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { GitBranchPlus } from 'lucide-react';
+import { GitMerge } from 'lucide-react';
 import { useToastContext } from '@librechat/client';
 import { EModelEndpoint, parseEphemeralAgentId, stripAgentIdSuffix } from 'librechat-data-provider';
 import type { TMessage, Agent } from 'librechat-data-provider';
@@ -132,7 +132,7 @@ export default function SiblingHeader({
         aria-label={localize('com_ui_branch_message')}
         title={localize('com_ui_branch_message')}
       >
-        <GitBranchPlus className="h-4 w-4" aria-hidden="true" />
+        <GitMerge className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
   );

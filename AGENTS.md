@@ -1,8 +1,8 @@
-# LibreChat
+# AIVerse
 
 ## Project Overview
 
-LibreChat is a monorepo with the following key workspaces:
+AIVerse is a monorepo with the following key workspaces:
 
 | Workspace | Language | Side | Dependency | Purpose |
 |---|---|---|---|---|

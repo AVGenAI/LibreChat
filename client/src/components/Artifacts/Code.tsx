@@ -4,7 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import ReactMarkdown from 'react-markdown';
 import { Button } from '@librechat/client';
 import rehypeHighlight from 'rehype-highlight';
-import { Copy, CircleCheckBig } from 'lucide-react';
+import { Clipboard, ClipboardCheck } from 'lucide-react';
 import { handleDoubleClick, langSubset } from '~/utils';
 import { useLocalize } from '~/hooks';
 
@@ -115,9 +115,9 @@ export const CopyCodeButton: React.FC<{ content: string }> = ({ content }) => {
       aria-label={isCopied ? localize('com_ui_copied') : localize('com_ui_copy_code')}
     >
       {isCopied ? (
-        <CircleCheckBig size={16} aria-hidden="true" />
+        <ClipboardCheck size={16} aria-hidden="true" />
       ) : (
-        <Copy size={16} aria-hidden="true" />
+        <Clipboard size={16} aria-hidden="true" />
       )}
     </Button>
   );

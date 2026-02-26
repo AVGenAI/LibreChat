@@ -52,7 +52,7 @@ describe('validateImageRequest middleware', () => {
     });
   });
 
-  describe('Standard LibreChat token flow', () => {
+  describe('Standard AIVerse token flow', () => {
     beforeEach(() => {
       validateImageRequest = createValidateImageRequest(true);
     });

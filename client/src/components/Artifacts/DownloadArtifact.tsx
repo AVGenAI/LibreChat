@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, CircleCheckBig } from 'lucide-react';
+import { ArrowDownToLine, ClipboardCheck } from 'lucide-react';
 import type { Artifact } from '~/common';
 import { Button } from '@librechat/client';
 import useArtifactProps from '~/hooks/Artifacts/useArtifactProps';
@@ -42,9 +42,9 @@ const DownloadArtifact = ({ artifact }: { artifact: Artifact }) => {
       aria-label={localize('com_ui_download_artifact')}
     >
       {isDownloaded ? (
-        <CircleCheckBig size={16} aria-hidden="true" />
+        <ClipboardCheck size={16} aria-hidden="true" />
       ) : (
-        <Download size={16} aria-hidden="true" />
+        <ArrowDownToLine size={16} aria-hidden="true" />
       )}
     </Button>
   );

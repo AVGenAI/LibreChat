@@ -11,12 +11,12 @@ module.exports = {
   darkMode: ['class'],
   theme: {
     fontFamily: {
-      sans: ['Inter', 'sans-serif'],
-      mono: ['Roboto Mono', 'monospace'],
+      sans: ['Geist', 'sans-serif'],
+      mono: ['Geist Mono', 'monospace'],
     },
     // fontFamily: {
-    //   sans: ['Söhne', 'sans-serif'],
-    //   mono: ['Söhne Mono', 'monospace'],
+    //   sans: ['IBM Plex Sans', 'sans-serif'],
+    //   mono: ['IBM Plex Mono', 'monospace'],
     // },
     extend: {
       width: {

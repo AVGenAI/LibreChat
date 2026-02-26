@@ -51,7 +51,7 @@ const OAUTH_CSRF_COOKIE_PATH = '/api/mcp';
 
 /**
  * Get all MCP tools available to the user
- * Returns only MCP tools, completely decoupled from regular LibreChat tools
+ * Returns only MCP tools, completely decoupled from regular AIVerse tools
  */
 router.get('/tools', requireJwtAuth, async (req, res) => {
   return getMCPTools(req, res);

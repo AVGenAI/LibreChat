@@ -1,6 +1,6 @@
 import { useState, memo, useRef } from 'react';
 import * as Select from '@ariakit/react/select';
-import { FileText, LogOut } from 'lucide-react';
+import { ScrollText, LogOut } from 'lucide-react';
 import { LinkIcon, GearIcon, DropdownMenuSeparator, Avatar } from '@librechat/client';
 import { MyFilesModal } from '~/components/Chat/Input/Files/MyFilesModal';
 import { useGetStartupConfig, useGetUserBalance } from '~/data-provider';
@@ -64,7 +64,7 @@ function AccountSettings() {
           onClick={() => setShowFiles(true)}
           className="select-item text-sm"
         >
-          <FileText className="icon-md" aria-hidden="true" />
+          <ScrollText className="icon-md" aria-hidden="true" />
           {localize('com_nav_my_files')}
         </Select.SelectItem>
         {startupConfig?.helpAndFaqURL !== '/' && (

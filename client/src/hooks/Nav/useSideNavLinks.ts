@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Blocks, MCPIcon, AttachmentIcon } from '@librechat/client';
-import { Database, Bookmark, Settings2, ArrowRightToLine, MessageSquareQuote } from 'lucide-react';
+import { HardDrive, Bookmark, SlidersHorizontal, ArrowRightToLine, MessageSquareQuote } from 'lucide-react';
 import {
   Permissions,
   EModelEndpoint,
@@ -120,7 +120,7 @@ export default function useSideNavLinks({
       links.push({
         title: 'com_ui_memories',
         label: '',
-        icon: Database,
+        icon: HardDrive,
         id: 'memories',
         Component: MemoryPanel,
       });
@@ -135,7 +135,7 @@ export default function useSideNavLinks({
       links.push({
         title: 'com_sidepanel_parameters',
         label: '',
-        icon: Settings2,
+        icon: SlidersHorizontal,
         id: 'parameters',
         Component: Parameters,
       });

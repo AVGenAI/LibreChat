@@ -2,10 +2,10 @@ import React, { useState, useRef } from 'react';
 import { useRecoilState } from 'recoil';
 import * as Ariakit from '@ariakit/react';
 import { VisuallyHidden } from '@ariakit/react';
-import { GitFork, InfoIcon } from 'lucide-react';
+import { Split, InfoIcon } from 'lucide-react';
 import { useToastContext } from '@librechat/client';
 import { ForkOptions } from 'librechat-data-provider';
-import { GitCommit, GitBranchPlus, ListTree } from 'lucide-react';
+import { GitCommit, GitMerge, ListTree } from 'lucide-react';
 import { TranslationKeys, useLocalize, useNavigateToConvo } from '~/hooks';
 import { useForkConvoMutation } from '~/data-provider';
 import { cn } from '~/utils';
@@ -301,10 +301,10 @@ export default function Fork({
     {
       setting: ForkOptions.INCLUDE_BRANCHES,
       label: localize(optionLabels[ForkOptions.INCLUDE_BRANCHES]),
-      icon: <GitBranchPlus className="h-full w-full rotate-180 p-2" aria-hidden="true" />,
+      icon: <GitMerge className="h-full w-full rotate-180 p-2" aria-hidden="true" />,
       hoverTitle: (
         <>
-          <GitBranchPlus className="h-4 w-4 rotate-180" aria-hidden="true" />
+          <GitMerge className="h-4 w-4 rotate-180" aria-hidden="true" />
           {localize(optionLabels[ForkOptions.INCLUDE_BRANCHES])}
         </>
       ),
@@ -349,7 +349,7 @@ export default function Fork({
             type="button"
             aria-label={localize('com_ui_fork_open_menu')}
           >
-            <GitFork size="19" aria-hidden="true" />
+            <Split size="19" aria-hidden="true" />
           </button>
         }
       />

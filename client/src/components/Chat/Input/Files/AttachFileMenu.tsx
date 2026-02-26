@@ -6,7 +6,7 @@ import {
   ImageUpIcon,
   FileType2Icon,
   FileImageIcon,
-  TerminalSquareIcon,
+  Terminal,
 } from 'lucide-react';
 import {
   FileUpload,
@@ -200,7 +200,7 @@ const AttachFileMenu = ({
             }));
             onAction();
           },
-          icon: <TerminalSquareIcon className="icon-md" />,
+          icon: <Terminal className="icon-md" />,
         });
       }
 

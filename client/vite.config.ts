@@ -58,11 +58,11 @@ export default defineConfig(({ command }) => ({
       },
       includeAssets: [],
       manifest: {
-        name: 'LibreChat',
-        short_name: 'LibreChat',
+        name: 'AIVerse',
+        short_name: 'AIVerse',
         display: 'standalone',
-        background_color: '#000000',
-        theme_color: '#009688',
+        background_color: '#0d0820',
+        theme_color: '#1a1040',
         icons: [
           {
             src: 'assets/favicon-32x32.png',

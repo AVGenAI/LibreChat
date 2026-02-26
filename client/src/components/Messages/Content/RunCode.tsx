@@ -1,6 +1,6 @@
 import React, { useMemo, useCallback, useEffect } from 'react';
 import debounce from 'lodash/debounce';
-import { TerminalSquareIcon } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 import { Tools, AuthType } from 'librechat-data-provider';
 import { Spinner, TooltipAnchor, useToastContext } from '@librechat/client';
 import type { CodeBarProps } from '~/common';
@@ -88,7 +88,7 @@ const RunCode: React.FC<CodeBarProps & { iconOnly?: boolean }> = React.memo(
         {execute.isLoading ? (
           <Spinner className="animate-spin" size={18} />
         ) : (
-          <TerminalSquareIcon size={18} aria-hidden="true" />
+          <Terminal size={18} aria-hidden="true" />
         )}
         {!iconOnly && localize('com_ui_run_code')}
       </>

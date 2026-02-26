@@ -1,6 +1,6 @@
 import React, { memo, useState, useCallback, useRef } from 'react';
 import copy from 'copy-to-clipboard';
-import { Expand, ChevronUp, ChevronDown } from 'lucide-react';
+import { Maximize2, ChevronUp, ChevronDown } from 'lucide-react';
 import { Button, Clipboard, CheckMark } from '@librechat/client';
 import { useLocalize } from '~/hooks';
 import cn from '~/utils/cn';
@@ -64,7 +64,7 @@ const MermaidHeader: React.FC<MermaidHeaderProps> = memo(
               onClick={onExpand}
               title={localize('com_ui_expand')}
             >
-              <Expand className="h-4 w-4" />
+              <Maximize2 className="h-4 w-4" />
               {localize('com_ui_expand')}
             </Button>
           )}

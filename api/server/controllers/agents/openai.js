@@ -610,7 +610,7 @@ const ListModelsController = async (req, res) => {
       permission: [],
       root: agent.id,
       parent: null,
-      // LibreChat extensions
+      // AIVerse extensions
       name: agent.name,
       description: agent.description,
       provider: agent.provider,
@@ -682,7 +682,7 @@ const GetModelController = async (req, res) => {
       permission: [],
       root: agent.id,
       parent: null,
-      // LibreChat extensions
+      // AIVerse extensions
       name: agent.name,
       description: agent.description,
       provider: agent.provider,

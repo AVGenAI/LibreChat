@@ -2,7 +2,7 @@ import { logger } from '@librechat/data-schemas';
 
 /**
  * Gets the base path from the DOMAIN_CLIENT environment variable.
- * This is useful for constructing URLs when LibreChat is served from a subdirectory.
+ * This is useful for constructing URLs when AIVerse is served from a subdirectory.
  * @returns {string} The base path (e.g., '/librechat' or '')
  */
 export function getBasePath(): string {

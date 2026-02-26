@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MenuButton } from '@ariakit/react';
-import { History, Check } from 'lucide-react';
+import { Clock, Check } from 'lucide-react';
 import { DropdownPopup, TooltipAnchor, Button, useMediaQuery } from '@librechat/client';
 import { useLocalize } from '~/hooks';
 
@@ -66,7 +66,7 @@ export default function ArtifactVersion({
               aria-label={localize('com_ui_change_version')}
             >
               <MenuButton>
-                <History
+                <Clock
                   size={18}
                   className="text-text-secondary"
                   aria-hidden="true"

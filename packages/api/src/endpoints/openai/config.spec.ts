@@ -196,7 +196,7 @@ describe('getOpenAIConfig', () => {
     expect(result.configOptions?.baseURL).toBe(reverseProxyUrl);
     expect(result.configOptions?.defaultHeaders).toMatchObject({
       'HTTP-Referer': 'https://librechat.ai',
-      'X-Title': 'LibreChat',
+      'X-Title': 'AIVerse',
     });
     expect(result.llmConfig.include_reasoning).toBe(true);
     expect(result.provider).toBe('openrouter');
@@ -892,7 +892,7 @@ describe('getOpenAIConfig', () => {
 
       expect(result.configOptions?.defaultHeaders).toEqual({
         'HTTP-Referer': 'https://librechat.ai',
-        'X-Title': 'LibreChat',
+        'X-Title': 'AIVerse',
         'X-Custom-Header': 'custom-value',
         Authorization: 'Bearer custom-token',
       });
@@ -1384,8 +1384,8 @@ describe('getOpenAIConfig', () => {
           apiKey: 'user_provided',
           baseURL: baseURL,
           headers: {
-            'X-Custom-Provider': 'LibreChat',
-            'User-Agent': 'LibreChat/1.0',
+            'X-Custom-Provider': 'AIVerse',
+            'User-Agent': 'AIVerse/1.0',
           },
           addParams: {
             custom_parameter: 'custom_value',
@@ -1456,7 +1456,7 @@ describe('getOpenAIConfig', () => {
           reverseProxyUrl: baseURL,
           headers: {
             'HTTP-Referer': 'https://librechat.ai',
-            'X-Title': 'LibreChat',
+            'X-Title': 'AIVerse',
             Authorization: `Bearer ${apiKey}`,
           },
           addParams: {
@@ -1493,7 +1493,7 @@ describe('getOpenAIConfig', () => {
         });
         expect(result.configOptions?.defaultHeaders).toMatchObject({
           'HTTP-Referer': 'https://librechat.ai',
-          'X-Title': 'LibreChat',
+          'X-Title': 'AIVerse',
           Authorization: `Bearer ${apiKey}`,
         });
         expect(result.provider).toBe('openrouter');

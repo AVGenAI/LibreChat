@@ -1,10 +1,10 @@
 import { librechat } from 'librechat-data-provider';
 import type { DynamicSettingProps } from 'librechat-data-provider';
 
-type LibreChatKeys = keyof typeof librechat;
+type AIVerseKeys = keyof typeof librechat;
 
-type LibreChatParams = {
-  modelOptions: Omit<NonNullable<DynamicSettingProps['conversation']>, LibreChatKeys>;
+type AIVerseParams = {
+  modelOptions: Omit<NonNullable<DynamicSettingProps['conversation']>, AIVerseKeys>;
   resendFiles: boolean;
   promptPrefix?: string | null;
   maxContextTokens?: number;
@@ -13,15 +13,15 @@ type LibreChatParams = {
 };
 
 /**
- * Separates LibreChat-specific parameters from model options
+ * Separates AIVerse-specific parameters from model options
  * @param options - The combined options object
  */
-export function extractLibreChatParams(
+export function extractAIVerseParams(
   options?: DynamicSettingProps['conversation'],
-): LibreChatParams {
+): AIVerseParams {
   if (!options) {
     return {
-      modelOptions: {} as Omit<NonNullable<DynamicSettingProps['conversation']>, LibreChatKeys>,
+      modelOptions: {} as Omit<NonNullable<DynamicSettingProps['conversation']>, AIVerseKeys>,
       resendFiles: librechat.resendFiles.default as boolean,
     };
   }
@@ -39,7 +39,7 @@ export function extractLibreChatParams(
   return {
     modelOptions: modelOptions as Omit<
       NonNullable<DynamicSettingProps['conversation']>,
-      LibreChatKeys
+      AIVerseKeys
     >,
     maxContextTokens,
     fileTokenLimit,

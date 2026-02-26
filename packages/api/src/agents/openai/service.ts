@@ -2,7 +2,7 @@
  * OpenAI-compatible chat completions service for agents.
  *
  * This service provides an OpenAI v1/chat/completions compatible API for
- * interacting with LibreChat agents. The agent_id is passed as the "model"
+ * interacting with AIVerse agents. The agent_id is passed as the "model"
  * parameter per OpenAI spec.
  *
  * Usage:
@@ -173,7 +173,7 @@ interface AppConfig {
 }
 
 /**
- * Convert OpenAI messages to LibreChat format
+ * Convert OpenAI messages to AIVerse format
  */
 export function convertMessages(messages: ChatMessage[]): unknown[] {
   return messages.map((msg) => {

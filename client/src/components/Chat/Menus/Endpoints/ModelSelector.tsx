@@ -19,7 +19,7 @@ function ModelSelectorContent() {
   const localize = useLocalize();
 
   const {
-    // LibreChat
+    // AIVerse
     agentsMap,
     modelSpecs,
     mappedEndpoints,

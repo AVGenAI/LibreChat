@@ -189,7 +189,7 @@ describe('Memory Agent Header Resolution', () => {
         defaultHeaders: {
           'x-custom-api-key': '${CUSTOM_API_KEY}',
           'X-User-Identifier': '{{LIBRECHAT_USER_EMAIL}}',
-          'X-Application-Identifier': 'LibreChat - Test',
+          'X-Application-Identifier': 'AIVerse - Test',
         },
       },
     };
@@ -214,7 +214,7 @@ describe('Memory Agent Header Resolution', () => {
     expect(runConfig.graphConfig.llmConfig.configuration.defaultHeaders).toEqual({
       'x-custom-api-key': 'sk-custom-test-key',
       'X-User-Identifier': 'test@example.com',
-      'X-Application-Identifier': 'LibreChat - Test',
+      'X-Application-Identifier': 'AIVerse - Test',
     });
   });
 

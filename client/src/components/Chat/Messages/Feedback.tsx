@@ -16,7 +16,7 @@ import {
   Ban,
   HelpCircle,
   CheckCircle,
-  Lightbulb,
+  Brain,
   Search,
 } from 'lucide-react';
 import { useLocalize } from '~/hooks';
@@ -35,7 +35,7 @@ const ICONS = {
   Ban,
   HelpCircle,
   CheckCircle,
-  Lightbulb,
+  Brain,
   Search,
   ThumbsUp: ThumbUpIcon,
   ThumbsDown: ThumbDownIcon,

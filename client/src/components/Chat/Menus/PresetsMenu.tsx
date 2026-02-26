@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Trans } from 'react-i18next';
-import { BookCopy } from 'lucide-react';
+import { Layers } from 'lucide-react';
 import { Content, Portal, Root, Trigger } from '@radix-ui/react-popover';
 import {
   Button,
@@ -61,7 +61,7 @@ const PresetsMenu: FC = () => {
               className="rounded-xl bg-presentation p-2 duration-0 hover:bg-surface-active-alt"
               // className="inline-flex size-10 flex-shrink-0 items-center justify-center rounded-xl border border-border-light bg-transparent text-text-primary transition-all ease-in-out hover:bg-surface-tertiary disabled:pointer-events-none disabled:opacity-50 radix-state-open:bg-surface-tertiary"
             >
-              <BookCopy className="icon-lg" aria-hidden="true" />
+              <Layers className="icon-lg" aria-hidden="true" />
             </Button>
           }
         ></TooltipAnchor>

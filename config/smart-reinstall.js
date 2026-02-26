@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Smart Reinstall for LibreChat
+ * Smart Reinstall for AIVerse
  *
  * Combines cached dependency installation with Turborepo-powered builds.
  *
@@ -130,7 +130,7 @@ function cleanTurboCache() {
 (async () => {
   const startTime = Date.now();
 
-  console.green('\n Smart Reinstall — LibreChat');
+  console.green('\n Smart Reinstall — AIVerse');
   console.green('─'.repeat(45));
 
   if (flags.cleanCache) {

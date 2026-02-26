@@ -153,6 +153,7 @@ export enum Panel {
   actions = 'actions',
   model = 'model',
   version = 'version',
+  templates = 'templates',
 }
 
 export type FileSetter =
@@ -220,6 +221,12 @@ export interface MCPServerInfo {
   metadata: t.TPlugin;
 }
 
+export interface AgentTemplatePayload {
+  name: string;
+  description: string;
+  instructions: string;
+}
+
 export type AgentPanelContextType = {
   action?: t.Action;
   actions?: t.Action[];
@@ -233,6 +240,8 @@ export type AgentPanelContextType = {
   setActivePanel: React.Dispatch<React.SetStateAction<Panel>>;
   setCurrentAgentId: React.Dispatch<React.SetStateAction<string | undefined>>;
   agent_id?: string;
+  pendingTemplate?: AgentTemplatePayload | null;
+  setPendingTemplate: React.Dispatch<React.SetStateAction<AgentTemplatePayload | null>>;
   startupConfig?: t.TStartupConfig | null;
   agentsConfig?: t.TAgentsEndpoint | null;
   endpointsConfig?: t.TEndpointsConfig | null;

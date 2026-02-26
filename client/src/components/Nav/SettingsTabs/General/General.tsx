@@ -75,6 +75,44 @@ export const ThemeSelector = ({
   );
 };
 
+export const ThemeStyleSelector = ({
+  themeStyle,
+  onChange,
+  portal = true,
+}: {
+  themeStyle: string;
+  onChange: (value: string) => void;
+  portal?: boolean;
+}) => {
+  const localize = useLocalize();
+
+  const styleOptions = [
+    { value: 'default', label: localize('com_nav_theme_style_default') },
+    { value: 'claude', label: localize('com_nav_theme_style_claude') },
+    { value: 'claude-modern', label: localize('com_nav_theme_style_claude_modern') },
+    { value: 'cosmic', label: localize('com_nav_theme_style_cosmic') },
+  ];
+
+  const labelId = 'theme-style-selector-label';
+
+  return (
+    <div className="flex items-center justify-between">
+      <div id={labelId}>{localize('com_nav_theme_style')}</div>
+
+      <Dropdown
+        value={themeStyle}
+        onChange={onChange}
+        options={styleOptions}
+        sizeClasses="w-[180px]"
+        testId="theme-style-selector"
+        className="z-50"
+        aria-labelledby={labelId}
+        portal={portal}
+      />
+    </div>
+  );
+};
+
 export const LangSelector = ({
   langcode,
   onChange,
@@ -151,7 +189,7 @@ export const LangSelector = ({
 };
 
 function General() {
-  const { theme, setTheme } = useContext(ThemeContext);
+  const { theme, setTheme, themeStyle, setThemeStyle } = useContext(ThemeContext);
 
   const [langcode, setLangcode] = useRecoilState(store.lang);
 
@@ -160,6 +198,13 @@ function General() {
       setTheme(value);
     },
     [setTheme],
+  );
+
+  const changeThemeStyle = useCallback(
+    (value: string) => {
+      setThemeStyle(value as 'default' | 'claude' | 'claude-modern' | 'cosmic');
+    },
+    [setThemeStyle],
   );
 
   const changeLang = useCallback(
@@ -182,6 +227,9 @@ function General() {
     <div className="flex flex-col gap-3 p-1 text-sm text-text-primary">
       <div className="pb-3">
         <ThemeSelector theme={theme} onChange={changeTheme} />
+      </div>
+      <div className="pb-3">
+        <ThemeStyleSelector themeStyle={themeStyle} onChange={changeThemeStyle} />
       </div>
       <div className="pb-3">
         <LangSelector langcode={langcode} onChange={changeLang} />

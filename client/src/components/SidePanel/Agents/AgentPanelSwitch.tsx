@@ -1,5 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useCallback } from 'react';
 import { AgentPanelProvider, useAgentPanelContext } from '~/Providers/AgentPanelContext';
+import { AgentTemplatesPanel } from './AgentTemplates';
+import type { AgentTemplate } from './AgentTemplates/agentTemplateData';
 import { Panel, isEphemeralAgent } from '~/common';
 import VersionPanel from './Version/VersionPanel';
 import { useChatContext } from '~/Providers';
@@ -16,7 +18,8 @@ export default function AgentPanelSwitch() {
 
 function AgentPanelSwitchWithContext() {
   const { conversation } = useChatContext();
-  const { activePanel, setCurrentAgentId } = useAgentPanelContext();
+  const { activePanel, setActivePanel, setCurrentAgentId, setPendingTemplate } =
+    useAgentPanelContext();
 
   useEffect(() => {
     const agent_id = conversation?.agent_id ?? '';
@@ -25,6 +28,22 @@ function AgentPanelSwitchWithContext() {
     }
   }, [setCurrentAgentId, conversation?.agent_id]);
 
+  const handleUseTemplate = useCallback(
+    (template: AgentTemplate) => {
+      setPendingTemplate({
+        name: template.name,
+        description: template.description,
+        instructions: template.instructions,
+      });
+      setCurrentAgentId(undefined);
+      setActivePanel(Panel.builder);
+    },
+    [setPendingTemplate, setCurrentAgentId, setActivePanel],
+  );
+
+  if (activePanel === Panel.templates) {
+    return <AgentTemplatesPanel onUseTemplate={handleUseTemplate} />;
+  }
   if (activePanel === Panel.actions) {
     return <ActionsPanel />;
   }

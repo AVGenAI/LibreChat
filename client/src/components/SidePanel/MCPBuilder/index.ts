@@ -6,3 +6,4 @@ export { default as MCPServerCard } from './MCPServerCard';
 export { default as MCPStatusBadge, getStatusDotColor } from './MCPStatusBadge';
 export { default as MCPCardActions } from './MCPCardActions';
 export { default as MCPAuth } from './MCPAuth';
+export { MCPCatalogPanel, MCPCatalogCard } from './MCPCatalog';

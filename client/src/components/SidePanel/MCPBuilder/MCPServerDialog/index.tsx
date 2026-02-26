@@ -21,6 +21,7 @@ import {
   PermissionBits,
   PermissionTypes,
 } from 'librechat-data-provider';
+import type { MCPCatalogTemplate } from '../MCPCatalog/mcpCatalogData';
 import { useAuthContext, useHasAccess, useResourcePermissions, MCPServerDefinition } from '~/hooks';
 import { GenericGrantAccessDialog } from '~/components/Sharing';
 import { useMCPServerForm } from './hooks/useMCPServerForm';
@@ -33,6 +34,7 @@ interface MCPServerDialogProps {
   children?: React.ReactNode;
   triggerRef?: React.MutableRefObject<HTMLDivElement | HTMLButtonElement | null>;
   server?: MCPServerDefinition | null;
+  catalogTemplate?: MCPCatalogTemplate | null;
 }
 
 export default function MCPServerDialog({
@@ -41,6 +43,7 @@ export default function MCPServerDialog({
   children,
   triggerRef,
   server,
+  catalogTemplate,
 }: MCPServerDialogProps) {
   const localize = useLocalize();
   const { user } = useAuthContext();
@@ -52,9 +55,9 @@ export default function MCPServerDialog({
   const [showRedirectUriDialog, setShowRedirectUriDialog] = useState(false);
   const [createdServerId, setCreatedServerId] = useState<string | null>(null);
 
-  // Form hook
   const formHook = useMCPServerForm({
     server,
+    catalogTemplate: catalogTemplate ?? undefined,
     onSuccess: (serverName, isOAuth) => {
       if (isOAuth) {
         setCreatedServerId(serverName);

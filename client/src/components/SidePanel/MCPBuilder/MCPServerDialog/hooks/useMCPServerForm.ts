@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import type { MCPServerCreateParams } from 'librechat-data-provider';
+import type { MCPCatalogTemplate } from '../../MCPCatalog/mcpCatalogData';
 import {
   useCreateMCPServerMutation,
   useUpdateMCPServerMutation,
@@ -53,11 +54,12 @@ export interface MCPServerFormData {
 
 interface UseMCPServerFormProps {
   server?: MCPServerDefinition | null;
+  catalogTemplate?: MCPCatalogTemplate;
   onSuccess?: (serverName: string, isOAuth: boolean) => void;
   onClose?: () => void;
 }
 
-export function useMCPServerForm({ server, onSuccess, onClose }: UseMCPServerFormProps) {
+export function useMCPServerForm({ server, catalogTemplate, onSuccess, onClose }: UseMCPServerFormProps) {
   const localize = useLocalize();
   const { showToast } = useToastContext();
 
@@ -110,6 +112,29 @@ export function useMCPServerForm({ server, onSuccess, onClose }: UseMCPServerFor
       };
     }
 
+    if (catalogTemplate && catalogTemplate.transportType !== 'stdio') {
+      return {
+        title: catalogTemplate.name,
+        description: catalogTemplate.description,
+        url: catalogTemplate.url ?? '',
+        type: (catalogTemplate.transportType === 'sse' ? 'sse' : 'streamable-http') as 'streamable-http' | 'sse',
+        icon: '',
+        auth: {
+          auth_type: AuthTypeEnum.None,
+          api_key: '',
+          api_key_source: 'admin' as const,
+          api_key_authorization_type: AuthorizationTypeEnum.Bearer,
+          api_key_custom_header: '',
+          oauth_client_id: '',
+          oauth_client_secret: '',
+          oauth_authorization_url: '',
+          oauth_token_url: '',
+          oauth_scope: '',
+        },
+        trust: false,
+      };
+    }
+
     return {
       title: '',
       description: '',
@@ -130,7 +155,7 @@ export function useMCPServerForm({ server, onSuccess, onClose }: UseMCPServerFor
       },
       trust: false,
     };
-  }, [server]);
+  }, [server, catalogTemplate]);
 
   // Form instance
   const methods = useForm<MCPServerFormData>({

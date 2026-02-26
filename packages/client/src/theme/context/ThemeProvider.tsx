@@ -5,10 +5,23 @@ import applyTheme from '../utils/applyTheme';
 const THEME_KEY = 'color-theme';
 const THEME_COLORS_KEY = 'theme-colors';
 const THEME_NAME_KEY = 'theme-name';
+const THEME_STYLE_KEY = 'theme-style';
+
+const VALID_THEME_STYLES = ['default', 'claude', 'claude-modern', 'cosmic'] as const;
+type ThemeStyle = (typeof VALID_THEME_STYLES)[number];
+
+const THEME_STYLE_CLASSES: Record<ThemeStyle, string | null> = {
+  default: null,
+  claude: 'theme-claude',
+  'claude-modern': 'theme-claude-modern',
+  cosmic: 'theme-cosmic',
+};
 
 type ThemeContextType = {
   theme: string; // 'light' | 'dark' | 'system'
   setTheme: (theme: string) => void;
+  themeStyle: ThemeStyle;
+  setThemeStyle: (style: ThemeStyle) => void;
   themeRGB?: IThemeRGB;
   setThemeRGB: (colors?: IThemeRGB) => void;
   themeName?: string;
@@ -20,6 +33,8 @@ type ThemeContextType = {
 export const ThemeContext = createContext<ThemeContextType>({
   theme: 'system',
   setTheme: () => undefined,
+  themeStyle: 'default',
+  setThemeStyle: () => undefined,
   setThemeRGB: () => undefined,
   setThemeName: () => undefined,
   resetTheme: () => undefined,
@@ -107,6 +122,22 @@ const getInitialThemeName = (): string | undefined => {
 };
 
 /**
+ * Get initial theme style from localStorage
+ */
+const getInitialThemeStyle = (): ThemeStyle => {
+  if (typeof window === 'undefined') return 'default';
+  try {
+    const stored = localStorage.getItem(THEME_STYLE_KEY);
+    if (stored && (VALID_THEME_STYLES as readonly string[]).includes(stored)) {
+      return stored as ThemeStyle;
+    }
+  } catch {
+    // localStorage not available
+  }
+  return 'default';
+};
+
+/**
  * ThemeProvider component that handles both dark/light mode switching
  * and dynamic color themes via CSS variables with localStorage persistence
  */
@@ -117,6 +148,7 @@ export function ThemeProvider({
   initialTheme,
 }: ThemeProviderProps) {
   const [theme, setThemeState] = useState<string>(getInitialTheme);
+  const [themeStyle, setThemeStyleState] = useState<ThemeStyle>(getInitialThemeStyle);
   const [themeRGB, setThemeRGBState] = useState<IThemeRGB | undefined>(getInitialThemeColors);
   const [themeName, setThemeNameState] = useState<string | undefined>(getInitialThemeName);
 
@@ -128,6 +160,16 @@ export function ThemeProvider({
     if (typeof window === 'undefined') return;
     try {
       localStorage.setItem(THEME_KEY, newTheme);
+    } catch {
+      // localStorage not available
+    }
+  }, []);
+
+  const setThemeStyle = useCallback((style: ThemeStyle) => {
+    setThemeStyleState(style);
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.setItem(THEME_STYLE_KEY, style);
     } catch {
       // localStorage not available
     }
@@ -209,6 +251,17 @@ export function ThemeProvider({
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, [theme, applyThemeMode]);
 
+  // Apply theme style class to <html>
+  useEffect(() => {
+    const root = window.document.documentElement;
+    const allStyleClasses = Object.values(THEME_STYLE_CLASSES).filter(Boolean) as string[];
+    root.classList.remove(...allStyleClasses);
+    const targetClass = THEME_STYLE_CLASSES[themeStyle];
+    if (targetClass) {
+      root.classList.add(targetClass);
+    }
+  }, [themeStyle]);
+
   // Apply dynamic color theme
   useEffect(() => {
     if (themeRGB) {
@@ -219,25 +272,27 @@ export function ThemeProvider({
   // Reset theme function
   const resetTheme = useCallback(() => {
     setTheme('system');
+    setThemeStyle('default');
     setThemeRGB(undefined);
     setThemeName(undefined);
-    // Remove any custom CSS variables
     const root = document.documentElement;
     const customProps = Array.from(root.style).filter((prop) => prop.startsWith('--'));
     customProps.forEach((prop) => root.style.removeProperty(prop));
-  }, [setTheme, setThemeRGB, setThemeName]);
+  }, [setTheme, setThemeStyle, setThemeRGB, setThemeName]);
 
   const value = useMemo(
     () => ({
       theme,
       setTheme,
+      themeStyle,
+      setThemeStyle,
       themeRGB,
       setThemeRGB,
       themeName,
       setThemeName,
       resetTheme,
     }),
-    [theme, setTheme, themeRGB, setThemeRGB, themeName, setThemeName, resetTheme],
+    [theme, setTheme, themeStyle, setThemeStyle, themeRGB, setThemeRGB, themeName, setThemeName, resetTheme],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

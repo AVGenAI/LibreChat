@@ -1,5 +1,5 @@
-import React, { useMemo, useCallback, useRef, useState } from 'react';
-import { Plus } from 'lucide-react';
+import React, { useMemo, useCallback, useRef, useState, useEffect } from 'react';
+import { Plus, BookTemplate } from 'lucide-react';
 import { Button, useToastContext } from '@librechat/client';
 import { useWatch, useForm, FormProvider } from 'react-hook-form';
 import { useGetModelsQuery } from 'librechat-data-provider/react-query';
@@ -215,7 +215,9 @@ export default function AgentPanel() {
     agentsConfig,
     setActivePanel,
     endpointsConfig,
+    pendingTemplate,
     setCurrentAgentId,
+    setPendingTemplate,
     agent_id: current_agent_id,
   } = useAgentPanelContext();
 
@@ -251,6 +253,18 @@ export default function AgentPanel() {
     setValue,
     formState: { dirtyFields },
   } = methods;
+  useEffect(() => {
+    if (pendingTemplate) {
+      reset({
+        ...getDefaultAgentFormValues(),
+        name: pendingTemplate.name,
+        description: pendingTemplate.description,
+        instructions: pendingTemplate.instructions,
+      });
+      setPendingTemplate(null);
+    }
+  }, [pendingTemplate, reset, setPendingTemplate]);
+
   const [isAvatarUploadInFlight, setIsAvatarUploadInFlight] = useState(false);
   const uploadAvatarMutation = useUploadAgentAvatarMutation({
     onSuccess: (updatedAgent) => {
@@ -494,7 +508,6 @@ export default function AgentPanel() {
               selectedAgentId={agentQuery.isInitialLoading ? null : (current_agent_id ?? null)}
             />
           </div>
-          {/* Create + Select Button */}
           {agent_id && (
             <div className="flex w-full gap-2">
               <Button
@@ -523,6 +536,18 @@ export default function AgentPanel() {
                 {localize('com_ui_select')}
               </Button>
             </div>
+          )}
+          {!agent_id && (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full justify-center text-text-secondary"
+              onClick={() => setActivePanel(Panel.templates)}
+              aria-label={localize('com_agent_tpl_browse')}
+            >
+              <BookTemplate className="mr-1 h-4 w-4" aria-hidden="true" />
+              {localize('com_agent_tpl_browse')}
+            </Button>
           )}
         </div>
         {agentQuery.isInitialLoading && <AgentPanelSkeleton />}
